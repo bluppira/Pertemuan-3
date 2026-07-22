@@ -1,0 +1,288 @@
+/* =========================================================
+   WOK & WANDER — external stylesheet
+   Font pairing : Fraunces (display) + Manrope (body/UI)
+   Palette      : lacquer red, ink black, warm cream, jade, gold
+   ========================================================= */
+
+:root{
+  --lacquer:   #A32C29;   /* primary red, lacquerware */
+  --lacquer-dk:#7A1F1D;   /* deeper red for hover/shadow */
+  --ink:       #1F1B16;   /* near-black, text */
+  --cream:     #F6ECD9;   /* warm rice-paper background */
+  --jade:      #2F5D50;   /* accent green, tea leaves */
+  --gold:      #C89B3C;   /* accent gold, trim/rules */
+  --paper:     #FFFCF6;   /* card background */
+
+  --font-display: 'Fraunces', serif;
+  --font-body:    'Manrope', sans-serif;
+}
+
+*{ box-sizing: border-box; margin: 0; padding: 0; }
+
+body{
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.6;
+}
+
+img{ max-width: 100%; display: block; }
+a{ text-decoration: none; color: inherit; }
+h1, h2, h3{ font-family: var(--font-display); line-height: 1.15; }
+
+.eyebrow{
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+/* =========================================================
+   1) FLEX — SITE HEADER
+   The header is a single-row flex container: logo on the
+   left, nav links centered/growing, and the CTA + hamburger
+   pinned to the right. align-items keeps everything on the
+   same baseline regardless of each item's natural height.
+   ========================================================= */
+.site-header{
+  display: flex;              /* FLEX: lay children out in a row */
+  align-items: center;        /* vertical centering of logo/nav/btn */
+  justify-content: space-between; /* push groups to opposite ends */
+  gap: 1.5rem;
+  padding: 1.25rem 5%;
+  background: var(--cream);
+  border-bottom: 3px solid var(--gold);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo{
+  display: flex;              /* FLEX: icon + wordmark side by side */
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--lacquer);
+}
+.logo-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--lacquer);
+  color: var(--cream);
+  font-size: 1.1rem;
+}
+.logo-text em{ font-style: normal; color: var(--jade); }
+
+.main-nav{
+  display: flex;               /* FLEX: horizontal nav links */
+  gap: 2rem;
+  font-weight: 600;
+}
+.main-nav a{ position: relative; padding: 0.25rem 0; }
+.main-nav a::after{
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 0; height: 2px;
+  background: var(--lacquer);
+  transition: width 0.25s ease;
+}
+.main-nav a:hover::after{ width: 100%; }
+
+.btn-reserve{
+  background: var(--lacquer);
+  color: var(--cream);
+  padding: 0.65rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background 0.2s ease;
+}
+.btn-reserve:hover{ background: var(--lacquer-dk); }
+
+.nav-toggle{
+  display: none;               /* shown only on small screens, see media query */
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  color: var(--lacquer);
+  cursor: pointer;
+}
+
+/* =========================================================
+   2) FLEX — HERO SECTION
+   Two-column flex layout: text block grows to fill space,
+   the illustrated bowl sits in a fixed-ish column beside it.
+   ========================================================= */
+.hero{
+  display: flex;                /* FLEX: text column + visual column */
+  align-items: center;
+  gap: 3rem;
+  padding: 5rem 5% 6rem;
+  background: var(--lacquer);
+  color: var(--cream);
+  overflow: hidden;
+}
+.hero-text{ flex: 1 1 480px; }  /* grow/shrink, base width 480px */
+.hero-text h1{
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  margin: 0.75rem 0 1.25rem;
+}
+.hero-desc{
+  max-width: 46ch;
+  color: #F3DCC9;
+  margin-bottom: 2rem;
+}
+.hero-actions{
+  display: flex;                /* FLEX: buttons side by side */
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.btn-primary{
+  background: var(--gold);
+  color: var(--ink);
+  padding: 0.85rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn-primary:hover{ background: #dbb45c; }
+.btn-ghost{
+  border: 2px solid var(--cream);
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 700;
+}
+.btn-ghost:hover{ background: rgba(255,255,255,0.12); }
+
+/* --- decorative bowl, built purely with CSS shapes --- */
+.hero-visual{
+  flex: 1 1 320px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  min-height: 280px;
+}
+.bowl{
+  position: relative;
+  width: 260px;
+  height: 150px;
+}
+.bowl-rim{
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0 130px 130px / 0 0 90px 90px;
+  background: var(--cream);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+}
+.bowl-broth{
+  position: absolute;
+  top: 14px; left: 14px; right: 14px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--gold);
+}
+.egg{
+  position: absolute;
+  top: 34px; left: 40px;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  background: #FFE9B8;
+  border: 3px solid #F4C04E;
+}
+.scallion{
+  position: absolute;
+  width: 46px; height: 8px;
+  background: var(--jade);
+  border-radius: 4px;
+  top: 26px;
+}
+.scallion.s1{ left: 120px; transform: rotate(-12deg); }
+.scallion.s2{ left: 150px; top: 40px; transform: rotate(20deg); }
+.scallion.s3{ left: 100px; top: 46px; transform: rotate(6deg); }
+.steam{
+  position: absolute;
+  width: 6px; height: 40px;
+  background: rgba(255,255,255,0.4);
+  border-radius: 6px;
+  filter: blur(2px);
+  animation: rise 3s ease-in-out infinite;
+}
+.st1{ top: 20%; left: 46%; animation-delay: 0s; }
+.st2{ top: 15%; left: 52%; animation-delay: 0.6s; }
+.st3{ top: 22%; left: 58%; animation-delay: 1.2s; }
+@keyframes rise{
+  0%{ transform: translateY(0); opacity: 0; }
+  30%{ opacity: 0.7; }
+  100%{ transform: translateY(-40px); opacity: 0; }
+}
+
+/* =========================================================
+   3) FLEX — STORY SECTION
+   Media block and text block sit side by side; order swaps
+   on small screens via the media query below.
+   ========================================================= */
+.story{
+  display: flex;                 /* FLEX: image + copy */
+  align-items: center;
+  gap: 3.5rem;
+  padding: 5rem 5%;
+  background: var(--paper);
+}
+.story-media{ flex: 1 1 380px; }
+.story-frame{
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--jade), var(--lacquer));
+  position: relative;
+  overflow: hidden;
+}
+.story-frame::before{
+  content: "麺";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 8rem;
+  color: rgba(255,255,255,0.18);
+  font-family: var(--font-display);
+}
+.story-text{ flex: 1 1 380px; }
+.story-text h2{
+  font-size: 2rem;
+  margin: 0.5rem 0 1rem;
+  color: var(--lacquer);
+}
+.story-text p{ margin-bottom: 1rem; color: #4a4038; max-width: 52ch; }
+
+/* =========================================================
+   4) FLEX — QUOTE SECTION
+   A single centered flex item; flex here simply centers the
+   blockquote both horizontally and vertically inside a band.
+   ========================================================= */
+.quote-section{
+  display: flex;                 /* FLEX: center a single child */
+  justify-content: center;
+  align-items: center;
+  padding: 5rem 5%;
+  background: var(--jade);
+  color: var(--cream);
+  text-align: center;
+}
+.quote-section blockquote p{
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  max-width: 20ch;
+  margin: 0 auto 1rem;
+}
+.quote-section cite{ font-style: normal; color: var(--gold); }
+
