@@ -286,3 +286,84 @@ h1, h2, h3{ font-family: var(--font-display); line-height: 1.15; }
 }
 .quote-section cite{ font-style: normal; color: var(--gold); }
 
+/* =========================================================
+   5) GRID — FEATURE CARDS
+   auto-fit + minmax lets the grid decide how many columns
+   fit the available width, collapsing gracefully on narrow
+   screens without needing a media query for the base case.
+   ========================================================= */
+.features{
+  padding: 5rem 5%;
+  text-align: center;
+}
+.section-title{
+  font-size: 2rem;
+  margin-bottom: 2.5rem;
+  color: var(--lacquer);
+}
+.feature-grid{
+  display: grid;                                   /* GRID container */
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.75rem;
+  text-align: left;
+}
+.feature-card{
+  background: var(--cream);
+  border: 1px solid rgba(0,0,0,0.06);
+  border-radius: 18px;
+  padding: 2rem 1.5rem;
+  border-top: 4px solid var(--jade);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.feature-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.1);
+}
+.feature-icon{ font-size: 2.2rem; margin-bottom: 0.75rem; }
+.feature-card h3{ font-size: 1.15rem; margin-bottom: 0.5rem; color: var(--lacquer-dk); }
+.feature-card p{ font-size: 0.95rem; color: #4a4038; }
+
+/* =========================================================
+   6) GRID — FOOTER
+   Four content columns plus a full-width bottom bar, defined
+   with named grid-template-areas so the layout reads clearly.
+   ========================================================= */
+.site-footer{
+  display: grid;                                    /* GRID container */
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-areas:
+    "addr hours contact social"
+    "bottom bottom bottom bottom";
+  gap: 2.5rem 2rem;
+  padding: 4rem 5% 2rem;
+  background: var(--ink);
+  color: #D9CFC2;
+}
+.footer-col:nth-child(1){ grid-area: addr; }
+.footer-col:nth-child(2){ grid-area: hours; }
+.footer-col:nth-child(3){ grid-area: contact; }
+.footer-col:nth-child(4){ grid-area: social; }
+
+.footer-col h4{
+  color: var(--gold);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.social-links{
+  display: flex;                 /* FLEX nested inside a grid cell */
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.social-links a:hover{ color: var(--gold); }
+
+.footer-bottom{
+  grid-area: bottom;
+  border-top: 1px solid rgba(255,255,255,0.12);
+  padding-top: 1.5rem;
+  font-size: 0.85rem;
+  text-align: center;
+  color: #8a8177;
+}
