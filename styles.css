@@ -367,3 +367,70 @@ h1, h2, h3{ font-family: var(--font-display); line-height: 1.15; }
   text-align: center;
   color: #8a8177;
 }
+
+
+/* =========================================================
+   MEDIA QUERIES — responsive breakpoints
+   Strategy: tablet breakpoint reflows grids/flex direction,
+   mobile breakpoint stacks everything into a single column
+   and swaps the header nav for a toggled dropdown.
+   ========================================================= */
+
+/* ---- Tablet: <= 900px ---- */
+@media (max-width: 900px){
+  .hero{
+    flex-direction: column;      /* MEDIA QUERY: stack flex items */
+    text-align: center;
+    padding-top: 3.5rem;
+  }
+  .hero-actions{ justify-content: center; }
+  .hero-desc{ margin-left: auto; margin-right: auto; }
+
+  .story{ flex-direction: column; }  /* MEDIA QUERY: stack image/text */
+
+  .site-footer{
+    grid-template-columns: repeat(2, 1fr);   /* MEDIA QUERY: 4 cols -> 2 */
+    grid-template-areas:
+      "addr hours"
+      "contact social"
+      "bottom bottom";
+  }
+}
+
+/* ---- Mobile: <= 640px ---- */
+@media (max-width: 640px){
+  .main-nav{
+    display: none;                 /* MEDIA QUERY: hide inline nav */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;        /* stack links vertically */
+    background: var(--cream);
+    padding: 1rem 5% 1.5rem;
+    gap: 1rem;
+    border-bottom: 3px solid var(--gold);
+  }
+  .main-nav.open{ display: flex; } /* MEDIA QUERY: toggled via JS class */
+
+  .nav-toggle{ display: block; }   /* MEDIA QUERY: show hamburger */
+  .btn-reserve{ display: none; }   /* keep header from crowding */
+
+  .section-title{ font-size: 1.6rem; }
+
+  .feature-grid{
+    grid-template-columns: 1fr;    /* MEDIA QUERY: single column grid */
+  }
+
+  .site-footer{
+    grid-template-columns: 1fr;    /* MEDIA QUERY: 2 cols -> 1 */
+    grid-template-areas:
+      "addr"
+      "hours"
+      "contact"
+      "social"
+      "bottom";
+    text-align: center;
+  }
+  .social-links{ align-items: center; }
+}
