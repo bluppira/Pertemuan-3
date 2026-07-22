@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wok & Wander | Dapur Asia Modern</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER (FLEX) ============ -->
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">箸</span>
+      <span class="logo-text">Wok<em>&</em>Wander</span>
+    </div>
+    <nav class="main-nav" id="main-nav">
+      <a href="#beranda">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#cerita">Cerita</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <a href="#kontak" class="btn-reserve">Reservasi</a>
+    <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+  </header>
+
+  <!-- ============ HERO (FLEX) ============ -->
+  <section class="hero" id="beranda">
+    <div class="hero-text">
+      <p class="eyebrow">Dapur jalanan Asia, disajikan modern</p>
+      <h1>Setiap mangkuk<br>punya cerita perjalanan.</h1>
+      <p class="hero-desc">Dari kuah kaldu yang direbus 12 jam hingga mi yang digulung tangan setiap pagi — kami membawa rasa dari pasar-pasar Asia ke meja Anda.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-primary">Lihat Menu</a>
+        <a href="#cerita" class="btn-ghost">Kenali Kami</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="bowl">
+        <div class="bowl-rim"></div>
+        <div class="bowl-broth"></div>
+        <div class="egg"></div>
+        <div class="scallion s1"></div>
+        <div class="scallion s2"></div>
+        <div class="scallion s3"></div>
+      </div>
+      <div class="steam st1"></div>
+      <div class="steam st2"></div>
+      <div class="steam st3"></div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURE CARDS (GRID) ============ -->
+  <section class="features" id="menu">
+    <h2 class="section-title">Tiga Pilar Menu Kami</h2>
+    <div class="feature-grid">
+      <article class="feature-card">
+        <div class="feature-icon">🍜</div>
+        <h3>Sup & Kaldu</h3>
+        <p>Kaldu tulang sapi dan ayam yang dimasak perlahan selama 12 jam untuk rasa yang dalam dan hangat.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">🍚</div>
+        <h3>Mi Racikan</h3>
+        <p>Mi digulung dan dipotong tangan setiap pagi, dipadukan dengan saus rahasia turun-temurun.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">🥟</div>
+        <h3>Dimsum & Pangsit</h3>
+        <p>Dilipat satu per satu, diisi dengan bahan segar yang dipilih langsung dari pasar pagi.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-icon">🍵</div>
+        <h3>Teh & Minuman</h3>
+        <p>Teh oolong dan minuman tradisional yang diseduh segar untuk melengkapi setiap hidangan.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ STORY SECTION (FLEX) ============ -->
+  <section class="story" id="cerita">
+    <div class="story-media">
+      <div class="story-frame"></div>
+    </div>
+    <div class="story-text">
+      <span class="eyebrow">Cerita Kami</span>
+      <h2>Dimulai dari dapur kecil di sudut kota</h2>
+      <p>Wok & Wander lahir dari kerinduan akan rasa rumah — resep yang diwariskan dari generasi ke generasi, disesuaikan dengan sentuhan modern namun tetap jujur pada akarnya.</p>
+      <p>Kami percaya makanan terbaik lahir dari kesabaran: kaldu yang direbus semalaman, mi yang digulung dengan tangan, dan bumbu yang diracik ulang setiap hari.</p>
+      <a href="#kontak" class="btn-ghost">Kunjungi Kami</a>
+    </div>
+  </section>
+
+  <!-- ============ QUOTE SECTION (FLEX) ============ -->
+  <section class="quote-section">
+    <blockquote>
+      <p>“Saat kau minum airnya, ingatlah sumber mata airnya.”</p>
+      <cite>— Pepatah Asia Timur</cite>
+    </blockquote>
+  </section>
+
+  <!-- ============ FOOTER (GRID) ============ -->
+  <footer class="site-footer" id="kontak">
+    <div class="footer-col">
+      <h4>Alamat</h4>
+      <p>Jl. Kenanga No. 8<br>Yogyakarta, Indonesia</p>
+    </div>
+    <div class="footer-col">
+      <h4>Jam Buka</h4>
+      <p>Senin–Jumat: 11.00–22.00<br>Sabtu–Minggu: 10.00–23.00</p>
+    </div>
+    <div class="footer-col">
+      <h4>Kontak</h4>
+      <p>0812-3456-7890<br>halo@wokandwander.id</p>
+    </div>
+    <div class="footer-col">
+      <h4>Ikuti Kami</h4>
+      <div class="social-links">
+        <a href="#">Instagram</a>
+        <a href="#">TikTok</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Wok & Wander. Dibuat dengan HTML, CSS Flexbox, Grid & Media Query.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Simple toggle for the mobile navigation menu
+    const navToggle = document.getElementById('navToggle');
+    const mainNav = document.getElementById('main-nav');
+    navToggle.addEventListener('click', () => {
+      mainNav.classList.toggle('open');
+    });
+  </script>
+
+</body>
+</html>
